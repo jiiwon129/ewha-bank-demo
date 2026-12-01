@@ -1,0 +1,75 @@
+{
+  "url": "https://github.com/jiiwon129/ewha-bank-demo/releases/download/v1.0.0/ewha-demo-assets-v1.zip",
+  "sha256": "c4f76b2081f3898abc3a7fc9a9dfb80fa8d0f25bb1e043006ce8e687b1ab1a39",
+  "size": 417888683,
+  "files": {
+    "assets/ewha_symbol.png": {
+      "size": 415371,
+      "sha256": "40bfaae5ec2ef265b2ff790ccad2c208a77e3455d9c851bc9a90faaee795355c"
+    },
+    "assets/SOURCE.txt": {
+      "size": 667,
+      "sha256": "424683a369f2e665b14dfa16877f7811fce693817221a65470e7e0f93444f984"
+    },
+    "data/all_pairwise_tests_Holm32.csv": {
+      "size": 13338,
+      "sha256": "4089b1e03f03f4f32d6dddbdbbbe4c4321348cfc40b79e6a0ef2320270131a7b"
+    },
+    "data/live_final_alignment_verification.json": {
+      "size": 11374,
+      "sha256": "99118ad00182c17d2056d14910a727f2799415f50bc69e32ee9be9765df64152"
+    },
+    "data/live_model_verification.json": {
+      "size": 6181,
+      "sha256": "1cfd88d2eec6e3dafa5f4fb85d2b142e1f10d2cd967f956a0bb29c242f848111"
+    },
+    "data/live_test_probabilities.npz": {
+      "size": 1789644,
+      "sha256": "c2eef2864dfa56b2f99accad133697214d97af8c5d279240bbe4badef7ada95c"
+    },
+    "data/manifest.json": {
+      "size": 2253,
+      "sha256": "81b7bfb929a9e942af94bfdf37a333b61d834a3a3d42c76436df53f019f24550"
+    },
+    "data/P3_below_both_joint_Holm16.csv": {
+      "size": 3198,
+      "sha256": "5b79a01bd430fcd1f988ad52219caabd8a5b87d26617175e4918e9731d57d423"
+    },
+    "data/representative_tests.csv": {
+      "size": 1249,
+      "sha256": "e1eeb4547bce97229bbf379cbc3d66a3fa1cb58cdb3a524993106b9ce46405ec"
+    },
+    "data/saved_results.zip": {
+      "size": 9582881,
+      "sha256": "712d80460487ae5a5ff7b308b6c6a11f897beb7f1baecbf82eff312469a82842"
+    },
+    "data/statistics_verification.json": {
+      "size": 950,
+      "sha256": "71d5f1760cf477ab95888a7fc8faf07b4f9984a17de3254be6b363580ed1c2d6"
+    },
+    "models/original_bert/config.json": {
+      "size": 5847,
+      "sha256": "4fe2aa3120bdf3bced29bbbcd3002f7f90f7d71a5a9964ee884a82f3947dd41c"
+    },
+    "models/original_bert/model.safetensors": {
+      "size": 438189348,
+      "sha256": "7f583334b52a242596fb8c8865afc2700ffd80ff326b17726949ce52fed1c9a3"
+    },
+    "models/original_bert/special_tokens_map.json": {
+      "size": 125,
+      "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+    },
+    "models/original_bert/tokenizer.json": {
+      "size": 711493,
+      "sha256": "8406160b692103eb0af606ffd0d7963678491aa8719a131fd165927e64eb5416"
+    },
+    "models/original_bert/tokenizer_config.json": {
+      "size": 1221,
+      "sha256": "1f92c93d2e31974acffab86d48e80a9357acb18c68346c5472ef1d12c72d5d77"
+    },
+    "models/original_bert/vocab.txt": {
+      "size": 231508,
+      "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    }
+  }
+}
