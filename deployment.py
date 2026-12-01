@@ -64,21 +64,26 @@ def ensure_assets(root):
                 and all((root / name).is_file() and (root / name).stat().st_size == meta['size']
                         for name, meta in config['files'].items())):
             return
-        url = urlparse(config['url'])
-        if url.scheme != 'https' or url.hostname != 'github.com' or '/releases/download/' not in url.path:
-            raise ValueError('Expected a pinned GitHub release asset URL')
         with tempfile.TemporaryDirectory(prefix='.asset-download-', dir=root) as temp:
             archive = Path(temp) / 'assets.zip'
-            request = Request(config['url'], headers={'User-Agent': 'EwhaBankDemo/1.0'})
-            with urlopen(request, timeout=120) as response, archive.open('wb') as target:
-                if urlparse(response.url).scheme != 'https':
-                    raise ValueError('Insecure asset redirect')
-                received = 0
-                while chunk := response.read(1024 * 1024):
-                    received += len(chunk)
-                    if received > config['size']:
-                        raise ValueError('Unexpected deployment archive size')
-                    target.write(chunk)
+            with archive.open('wb') as target:
+                for part in config.get('parts', [config]):
+                    url = urlparse(part['url'])
+                    if url.scheme != 'https' or url.hostname != 'github.com' or '/releases/download/' not in url.path:
+                        raise ValueError('Expected a pinned GitHub release asset URL')
+                    request = Request(part['url'], headers={'User-Agent': 'EwhaBankDemo/1.0'})
+                    received, digest = 0, hashlib.sha256()
+                    with urlopen(request, timeout=120) as response:
+                        if urlparse(response.url).scheme != 'https':
+                            raise ValueError('Insecure asset redirect')
+                        while chunk := response.read(1024 * 1024):
+                            received += len(chunk)
+                            if received > part['size']:
+                                raise ValueError('Unexpected deployment segment size')
+                            digest.update(chunk)
+                            target.write(chunk)
+                    if received != part['size'] or digest.hexdigest() != part['sha256']:
+                        raise ValueError('Deployment segment checksum mismatch')
             if archive.stat().st_size != config['size']:
                 raise ValueError('Incomplete deployment download')
             install_archive(archive, root, config)

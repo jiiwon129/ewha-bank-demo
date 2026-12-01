@@ -1,5 +1,4 @@
 {
-  "url": "https://github.com/jiiwon129/ewha-bank-demo/releases/download/v1.0.0/ewha-demo-assets-v1.zip",
   "sha256": "c4f76b2081f3898abc3a7fc9a9dfb80fa8d0f25bb1e043006ce8e687b1ab1a39",
   "size": 417888683,
   "files": {
@@ -71,5 +70,107 @@
       "size": 231508,
       "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
     }
-  }
+  },
+  "parts": [
+    {
+      "url": "https://github.com/jiiwon129/ewha-bank-demo/releases/download/v1.0.0/ewha-demo-assets-v1.part001",
+      "size": 20971520,
+      "sha256": "9345f9f4ee8b2926dbaaef13c274ffe4479036621a22cab40830be2f311f27f4"
+    },
+    {
+      "url": "https://github.com/jiiwon129/ewha-bank-demo/releases/download/v1.0.0/ewha-demo-assets-v1.part002",
+      "size": 20971520,
+      "sha256": "b47c0d91cf5b57ec384fd404ad942b03ee2e14f53513f734908019e9a806304b"
+    },
+    {
+      "url": "https://github.com/jiiwon129/ewha-bank-demo/releases/download/v1.0.0/ewha-demo-assets-v1.part003",
+      "size": 20971520,
+      "sha256": "d6e55af496276053832820d21cc4bd9df6138d8bc5e71ab6b0451c55bd49167f"
+    },
+    {
+      "url": "https://github.com/jiiwon129/ewha-bank-demo/releases/download/v1.0.0/ewha-demo-assets-v1.part004",
+      "size": 20971520,
+      "sha256": "0c6f8b9297483f33933b03ab7f7814302f1f892ae9bc2087df8e7472dbcbace5"
+    },
+    {
+      "url": "https://github.com/jiiwon129/ewha-bank-demo/releases/download/v1.0.0/ewha-demo-assets-v1.part005",
+      "size": 20971520,
+      "sha256": "2e318eb731144c0349de68d5c398c92999c9adf91d164417f45ae88b0905fdf0"
+    },
+    {
+      "url": "https://github.com/jiiwon129/ewha-bank-demo/releases/download/v1.0.0/ewha-demo-assets-v1.part006",
+      "size": 20971520,
+      "sha256": "bfefad8a8317d68ab7208b8e8246006d819af1e2bec40ee690f608797e8edf9e"
+    },
+    {
+      "url": "https://github.com/jiiwon129/ewha-bank-demo/releases/download/v1.0.0/ewha-demo-assets-v1.part007",
+      "size": 20971520,
+      "sha256": "441ed835bb3442b7553112595040a1de59f74bb48b5033bfade46ea98bffc306"
+    },
+    {
+      "url": "https://github.com/jiiwon129/ewha-bank-demo/releases/download/v1.0.0/ewha-demo-assets-v1.part008",
+      "size": 20971520,
+      "sha256": "e0e7b0f88df13a0ed44bb7532bbb08e0475230aab5ded4d711005c4c5bbd28d4"
+    },
+    {
+      "url": "https://github.com/jiiwon129/ewha-bank-demo/releases/download/v1.0.0/ewha-demo-assets-v1.part009",
+      "size": 20971520,
+      "sha256": "5fa7839e7ac49915bce047db3e8e996bc2c07cdd85f49ba1bb3c53433e131a13"
+    },
+    {
+      "url": "https://github.com/jiiwon129/ewha-bank-demo/releases/download/v1.0.0/ewha-demo-assets-v1.part010",
+      "size": 20971520,
+      "sha256": "5ed3fb36bbdbb4ea94490119b4f52983ab29bfcc5d858d4a7c5d7dae1c7be7c1"
+    },
+    {
+      "url": "https://github.com/jiiwon129/ewha-bank-demo/releases/download/v1.0.0/ewha-demo-assets-v1.part011",
+      "size": 20971520,
+      "sha256": "b78471a7aa080b5d3e000710bfaadb12f804836f0aff4b68534005cd0b96552a"
+    },
+    {
+      "url": "https://github.com/jiiwon129/ewha-bank-demo/releases/download/v1.0.0/ewha-demo-assets-v1.part012",
+      "size": 20971520,
+      "sha256": "5b99f5713a2a9bb16139019d8c084ef8ebfea6e1dd020d60fa03921e2fdc070e"
+    },
+    {
+      "url": "https://github.com/jiiwon129/ewha-bank-demo/releases/download/v1.0.0/ewha-demo-assets-v1.part013",
+      "size": 20971520,
+      "sha256": "06703cdbff726638532b30ce0540a38af5fe02b569cb42906b6c66a2e6ec909f"
+    },
+    {
+      "url": "https://github.com/jiiwon129/ewha-bank-demo/releases/download/v1.0.0/ewha-demo-assets-v1.part014",
+      "size": 20971520,
+      "sha256": "f1a3ac2dc688b6b5b535c4bdc301cd4e33e1b137a0be5e8636c4546ae0529b75"
+    },
+    {
+      "url": "https://github.com/jiiwon129/ewha-bank-demo/releases/download/v1.0.0/ewha-demo-assets-v1.part015",
+      "size": 20971520,
+      "sha256": "6c69671000f38ffd0d123fa0e44006300f44e961de0a54375443b479897c5f2d"
+    },
+    {
+      "url": "https://github.com/jiiwon129/ewha-bank-demo/releases/download/v1.0.0/ewha-demo-assets-v1.part016",
+      "size": 20971520,
+      "sha256": "393fcbcabd7c47b91103170928fc905c903f6ca7443c045bd7501b9737f3dbd9"
+    },
+    {
+      "url": "https://github.com/jiiwon129/ewha-bank-demo/releases/download/v1.0.0/ewha-demo-assets-v1.part017",
+      "size": 20971520,
+      "sha256": "87ec8b023ad6fdf21cb790077161d21177fc8c52f05f6db4176ebc57e073f42a"
+    },
+    {
+      "url": "https://github.com/jiiwon129/ewha-bank-demo/releases/download/v1.0.0/ewha-demo-assets-v1.part018",
+      "size": 20971520,
+      "sha256": "4cfe17e99b49a3c5b34d194a5e35507eea27c31dd0b6e1fdd2f3bb7154b6dc8e"
+    },
+    {
+      "url": "https://github.com/jiiwon129/ewha-bank-demo/releases/download/v1.0.0/ewha-demo-assets-v1.part019",
+      "size": 20971520,
+      "sha256": "228d246be14b6130ba92492c3b12c6a3246aa11f4c0ea1e4dfbdef829804cdc1"
+    },
+    {
+      "url": "https://github.com/jiiwon129/ewha-bank-demo/releases/download/v1.0.0/ewha-demo-assets-v1.part020",
+      "size": 19429803,
+      "sha256": "2ae81bdc7c56eadedb9a87a386cadf0efbfd8630e1504454be85f5c366349fd3"
+    }
+  ]
 }
