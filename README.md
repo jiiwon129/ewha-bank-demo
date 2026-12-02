@@ -8,7 +8,7 @@
 - Entry point: `app.py`
 - Python: **3.11**
 - 별도 API 키 및 유료 추론 서비스 불필요
-- 모델과 저장 결과는 `v1.0.0` Release의 `ewha-demo-assets-v1.zip`에 보관
+- 모델과 저장 결과는 `v1.0.0` Release의 `ewha-demo-assets-v1.part001` ~ `part020` 분할 파일에 보관
 - 최초 실행 시 자산을 내려받아 SHA-256 검증 후 사용
 
 확정된 BERT 가중치, Validation 임계값 및 계산식은 원본과 동일합니다.
