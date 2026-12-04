@@ -21,9 +21,14 @@ POLICY_EXPLANATIONS = {
     'P3': '세부 의도 연결에 대분류 연결을 더한 방식입니다. 부서도 불확실하면 중앙에서 확인합니다.',
 }
 CASE_GROUP_LABELS = {
-    'P3 개선 사례': '[Policy 3 적용] 페널티가 낮은 사례',
-    'P3 악화 사례': '[Policy 3 적용] 페널티가 높은 사례',
+    'P3 단독 최저 사례': 'Policy 3의 페널티가 가장 낮은 사례',
+    '다른 정책 우위 사례': '다른 정책의 페널티가 더 낮은 사례',
     '전체 문의': '전체 문의',
+}
+CASE_GROUP_DESCRIPTIONS = {
+    'P3 단독 최저 사례': 'Policy 3의 총 페널티가 Policy 1·2 모두보다 낮은 문의입니다.',
+    '다른 정책 우위 사례': 'Policy 1 또는 Policy 2의 총 페널티가 Policy 3보다 낮은 문의입니다.',
+    '전체 문의': '세 정책의 총 페널티가 같은 문의도 포함합니다.',
 }
 
 
@@ -171,6 +176,22 @@ def case_comparison(frames, selected):
     } for p in data.POLICIES])
 
 
+def comparison_summary(frames, selected):
+    """Name both reference policies, including mixed and tied outcomes."""
+    reference = frames['P3'].loc[selected, 'total']
+    relations = []
+    for policy in ('P1', 'P2'):
+        difference = reference-frames[policy].loc[selected, 'total']
+        relations.append('같' if abs(difference) < 1e-12 else ('낮' if difference < 0 else '높'))
+    if relations == ['같', '같']:
+        return '이 문의에서는 세 정책의 총 페널티가 같습니다.'
+    if relations[0] == relations[1]:
+        return f'이 문의에서는 Policy 3의 총 페널티가 Policy 1·2보다 {relations[0]}습니다.'
+    first = f'Policy 1{"과" if relations[0] == "같" else "보다"} {relations[0]}고'
+    second = f'Policy 2{"와" if relations[1] == "같" else "보다"} {relations[1]}습니다'
+    return f'Policy 3의 총 페널티는 {first}, {second}.'
+
+
 def render_comparison(frames, selected, env):
     table = case_comparison(frames, selected)
     st.markdown('<div id="ewha-replay-result"></div>', unsafe_allow_html=True)
@@ -202,10 +223,7 @@ def render_comparison(frames, selected, env):
             st.write(f'고객 추가 지연: **{delay_text}**')
             st.write(f'총 페널티: **{cost_text}**')
             st.caption(f'운영비 차이 \\${reference.operating-r.operating:+.6f} · 리스크 차이 \\${reference.risk-r.risk:+.6f}')
-    if all(abs(reference.total-frames[p].loc[selected, 'total']) < 1e-12 for p in ('P1', 'P2')):
-        st.info('이 문의에서는 세 정책의 총 페널티가 같습니다.')
-    elif reference.total > min(frames[p].loc[selected, 'total'] for p in ('P1', 'P2')) + 1e-12:
-        st.info('이 문의에서는 Policy 3의 총 페널티가 더 높습니다.')
+    st.info(comparison_summary(frames, selected))
 
     with st.expander('추가 시간·비용의 상세 내역'):
         st.dataframe(table.round(6), hide_index=True, use_container_width=True)
@@ -250,7 +268,7 @@ def render_replay(env, frozen):
         query = st.text_input('저장된 문의 검색', placeholder='영어 문장, 정답 의도 또는 문의 번호',
                               key='case_search', on_change=clear_replay)
     catalog = data.filter_cases(env, group, query)
-    st.caption(f'검색 결과 {len(catalog):,}건 · Policy 2 대비 총 페널티를 기준으로 구분합니다.')
+    st.caption(f'검색 결과 {len(catalog):,}건 · {CASE_GROUP_DESCRIPTIONS[group]}')
     if catalog.empty:
         clear_replay()
         st.info('검색 결과가 없습니다. 다른 유형을 선택하거나 검색어를 바꿔 주세요.')

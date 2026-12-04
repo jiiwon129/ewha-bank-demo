@@ -21,7 +21,8 @@ DEPARTMENTS = {
     6: '외환·다중통화', 7: '본인 확인·인증', 8: '계정·개인정보 관리',
 }
 FILTERS = ('P3 개선 사례', 'P3 악화 사례', '세 정책의 동일 처리',
-           'P3 대분류 연결', '즉시 확인 대상', '즉시 확인 누락', '전체 문의', '즉시 확인 비대상')
+           'P3 대분류 연결', '즉시 확인 대상', '즉시 확인 누락', '전체 문의', '즉시 확인 비대상',
+           'P3 단독 최저 사례', '다른 정책 우위 사례')
 _active_bundle_fingerprint = None
 
 
@@ -142,6 +143,8 @@ def filter_cases(env, group, query=''):
         FILTERS[5]:df[['miss_P1','miss_P2','miss_P3']].any(axis=1),
         FILTERS[6]:pd.Series(True,index=df.index),
         FILTERS[7]:~df.true_immediate,
+        'P3 단독 최저 사례': (df.total_P3 < df.total_P1-1e-12) & (df.total_P3 < df.total_P2-1e-12),
+        '다른 정책 우위 사례': (df.total_P3 > df.total_P1+1e-12) | (df.total_P3 > df.total_P2+1e-12),
     }
     df=df.loc[masks[group]]
     if query.strip():
