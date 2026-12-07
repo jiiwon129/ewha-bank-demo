@@ -104,7 +104,7 @@ def render_live(env, frozen):
         st.session_state.live_result = result
     if result is None:
         st.markdown('<div class="replay-stage waiting"><div class="stage-eyebrow">새 문의 입력</div>'
-                    '<h3>Try your own inquiry</h3><p>영어로 문의를 입력하고 배정을 시작하세요.</p></div>', unsafe_allow_html=True)
+                    '<h3>새로운 문의를 입력해 보세요</h3><p>영어로 문의를 입력하고 ‘새 문의 배정 시작’을 눌러 주세요.</p></div>', unsafe_allow_html=True)
         return
 
     policy = next(item for item in result['policies'] if item['policy'] == SELECTED_POLICY)
