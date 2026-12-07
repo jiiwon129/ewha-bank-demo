@@ -14,21 +14,9 @@ from replay_ui import CSS, focus_scene
 SELECTED_POLICY = 'P3'
 
 
-EXAMPLES = {
-    '카드 분실': 'I lost my bank card on the train this morning. What should I do?',
-    '송금 지연': 'I sent money to my friend yesterday, but it has not arrived yet.',
-    '카드 배송': 'I ordered a new card last week. How can I check when it will arrive?',
-}
-
-
 def clear_live():
     st.session_state.pop('live_result', None)
     st.session_state.pop('live_focus_result', None)
-
-
-def set_example(name):
-    st.session_state.live_text = EXAMPLES[name]
-    clear_live()
 
 
 def planned_steps(result, policy, env):
@@ -89,11 +77,8 @@ def render_live(env, frozen):
         st.info(str(exc))
         return
 
-    for col, name in zip(st.columns(3), EXAMPLES):
-        with col:
-            st.button(name, on_click=set_example, args=(name,), key='example_'+name, use_container_width=True)
     text = st.text_area('영어 문의', key='live_text', height=120, max_chars=1000,
-                        placeholder='예: I lost my bank card. What should I do?', on_change=clear_live)
+                        placeholder='배정할 문의를 영어로 입력하세요.', on_change=clear_live)
     col, speed_col = st.columns([2,1])
     with col:
         start = st.button('새 문의 배정 시작', type='primary', key='start_live', use_container_width=True)

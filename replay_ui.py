@@ -20,18 +20,6 @@ POLICY_EXPLANATIONS = {
     'P2': '세부 의도가 확실하면 담당자에게, 불확실하면 중앙 담당자에게 연결합니다.',
     'P3': '세부 의도 연결에 대분류 연결을 더한 방식입니다. 부서도 불확실하면 중앙에서 확인합니다.',
 }
-CASE_GROUP_LABELS = {
-    'P3 단독 최저 사례': 'Policy 3의 페널티가 가장 낮은 사례',
-    '다른 정책 우위 사례': '다른 정책의 페널티가 더 낮은 사례',
-    '전체 문의': '전체 문의',
-}
-CASE_GROUP_DESCRIPTIONS = {
-    'P3 단독 최저 사례': 'Policy 3의 총 페널티가 Policy 1·2 모두보다 낮은 문의입니다.',
-    '다른 정책 우위 사례': 'Policy 1 또는 Policy 2의 총 페널티가 Policy 3보다 낮은 문의입니다.',
-    '전체 문의': '세 정책의 총 페널티가 같은 문의도 포함합니다.',
-}
-
-
 CSS = '''<style>
 .demo-instruction{color:#49666d;font-size:16px;line-height:1.7;margin:0 0 18px}
 .policy-guide{height:100%;background:#fff;border:1px solid #dce6e3;border-radius:14px;padding:18px 20px;margin:0 0 12px}
@@ -258,20 +246,13 @@ def render_replay(env, frozen):
     with st.expander('중앙 확인과 공통 배정 기준'):
         st.write('중앙 담당자가 문의를 확인하고 상담 내용을 전달한 뒤 전문 담당자에게 연결합니다.')
         st.caption('사기·분실 등의 즉시 확인 규칙은 세 정책에 공통으로 적용합니다.')
-    fc, sc = st.columns([1, 1])
-    with fc:
-        if st.session_state.get('case_group') not in CASE_GROUP_LABELS:
-            st.session_state.case_group = next(iter(CASE_GROUP_LABELS))
-        group = st.selectbox('사례 유형', list(CASE_GROUP_LABELS), format_func=CASE_GROUP_LABELS.get,
-                             key='case_group', on_change=clear_replay)
-    with sc:
-        query = st.text_input('저장된 문의 검색', placeholder='영어 문장, 정답 의도 또는 문의 번호',
-                              key='case_search', on_change=clear_replay)
-    catalog = data.filter_cases(env, group, query)
-    st.caption(f'검색 결과 {len(catalog):,}건 · {CASE_GROUP_DESCRIPTIONS[group]}')
+    query = st.text_input('저장된 문의 검색', placeholder='영어 문장, 정답 의도 또는 문의 번호',
+                          key='case_search', on_change=clear_replay)
+    catalog = data.filter_cases(env, '전체 문의', query)
+    st.caption(f'검색 결과 {len(catalog):,}건')
     if catalog.empty:
         clear_replay()
-        st.info('검색 결과가 없습니다. 다른 유형을 선택하거나 검색어를 바꿔 주세요.')
+        st.info('검색 결과가 없습니다. 검색어를 바꿔 주세요.')
         return
     ids = catalog.row_id.tolist()
     if st.session_state.get('case_id') not in ids:
